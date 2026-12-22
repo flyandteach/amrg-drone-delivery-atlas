@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AMRG's U.S. drone delivery hub inventory, with aerial exhibits, land-use findings and FAA noise contours.">
+  <title>U.S. Drone Delivery Hub Atlas | AMRG</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to atlas</a>
+<header class="mast">
+  <div class="mast-inner wrap">
+    <a class="mark" href="/" aria-label="AMRG Atlas home"><img src="/images/amrg-mark.webp" alt="AMRG, Aerospace & Multimodal Research Group, part of Panology" width="124" height="83"></a>
+    <nav aria-label="Atlas sections">
+      <a href="#directory">Site directory</a><a href="#noise">Noise exhibits</a><a href="#records">Public records</a><a href="#updates">Updates</a>
+    </nav>
+    <a class="report-link" href="https://chatgpt.com/library?file_id=libfile_662ce045ed088191bc86811995415f79&amp;account_id=personal">Word report</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="intro">
+      <p class="kicker">U.S. site inventory <span></span> December 2026 baseline</p>
+      <h1 id="title">Drone Delivery<br>Hub Atlas</h1>
+      <p class="dek">Explore where drone delivery hubs are located, how they fit with nearby land uses, and where FAA noise exhibits show modeled residential exposure.</p>
+      <div class="actions"><a class="button" href="#directory">Explore the sites</a><a class="secondary" href="#methods">How to read the atlas</a></div>
+      <p class="review-note"><a href="#updates" id="review-status">Monthly review history</a></p>
+    </div>
+    <figure class="hero-map">
+      <img src="/images/hero.webp" width="1280" height="812" alt="Renaissance Square aerial in Fort Worth, Texas, showing the hub, the quarter-mile screening ring, and nearby homes and apartments." fetchpriority="high">
+      <figcaption><strong>Renaissance Square, Fort Worth, TX</strong><span>¼-mile screening radius</span></figcaption>
+    </figure>
+  </section>
+  <section class="metrics wrap" aria-label="Baseline atlas findings">
+    <article><strong>171<span> sites</span></strong><h2>Mapped baseline</h2><p>Across 21 states. The inventory includes operating sites, former sites and proposals.</p></article>
+    <article><strong>57.3<span>%</span></strong><h2>Housing within ¼ mile</h2><p>98 of 171 mapped sites. The screen found none at 38 sites and left 35 unresolved.</p></article>
+    <article><strong>0<span> of 61</span></strong><h2>Housing in the modeled 60–65 dB band</h2><p>Limited to sites with FAA noise exhibits. Exposure remains unassessed at the other 110 sites.</p></article>
+  </section>
+
+  <section class="section wrap" id="directory">
+    <header class="section-heading"><div><h2>Site directory</h2><p>Search by place, operator, address or site ID. Open a record for its aerial, screening findings and sources.</p></div><span class="count" id="site-total"></span></header>
+    <div class="filters">
+      <label class="search">Search<input type="search" id="site-query" placeholder="Try Fort Worth, Wing or STX6"></label>
+      <label>State<select id="site-state"><option value="">All states</option></select></label>
+      <label>¼-mile housing<select id="site-housing"><option value="">Any finding</option><option>Inside</option><option>Outside</option><option>Unresolved</option></select></label>
+      <label>FAA exhibit<select id="site-noise"><option value="">Any coverage</option><option value="yes">Available</option><option value="no">Not included</option></select></label>
+    </div>
+    <div id="site-cards" class="site-grid" aria-live="polite"><p>Loading the site inventory…</p></div>
+    <div id="site-pages" class="pagination"></div>
+  </section>
+
+  <section id="noise" class="noise-block">
+    <div class="section wrap">
+      <header class="section-heading"><div><h2>FAA noise exhibits</h2><p>Compare modeled noise contours and site-specific findings. Day-night averages and individual flight events describe different aspects of exposure.</p></div><span class="count">61 mapped hub records</span></header>
+      <div class="filters exhibit-filters">
+        <label class="search">Find an exhibit<input type="search" id="fig-query" placeholder="Try Tamarac, Columbus or STX7"></label>
+      </div>
+      <div id="fig-cards" class="site-grid" aria-live="polite"><p>Loading the noise exhibits…</p></div>
+      <div id="fig-pages" class="pagination"></div>
+      <div id="noise-methods" class="accordions"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="records">
+    <header class="section-heading"><div><h2>Public records</h2><p>Municipal decisions, community testimony, FAA reviews and proposed sites documented in the report.</p></div></header>
+    <div id="public-records" class="accordions"></div>
+  </section>
+  <section class="section wrap methods" id="methods">
+    <header class="section-heading"><div><h2>Methodology and verification</h2><p>Screening assumptions, evidence gaps and the companion report audit.</p></div></header>
+    <div id="method-records" class="accordions"></div>
+  </section>
+  <section class="section wrap" id="updates">
+    <header class="section-heading"><div><h2>Monthly updates</h2><p>The review log records verified changes and the sources checked. Baseline figures remain tied to the December 18, 2026 report.</p></div></header>
+    <div id="review-log" class="review-log" aria-live="polite"><p>Loading review history…</p></div>
+  </section>
+</main>
+<footer class="wrap footer"><strong>AMRG</strong> Aerospace &amp; Multimodal Research Group<span>Part of Panology</span></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <form method="dialog" class="dialog-bar"><button type="submit">Close</button></form>
+  <article id="detail-content"></article>
+</dialog>
+</body>
+</html>
